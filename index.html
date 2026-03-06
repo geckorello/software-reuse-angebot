@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<title>Partnerschafts-Angebot – Insolvenz-Lead-System für Software ReUse Tauchhammer GmbH</title>
+<style>
+* { font-family: Verdana, Geneva, sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+body { max-width: 840px; margin: 40px auto; padding: 0 30px; color: #333; line-height: 1.7; font-size: 13.5px; }
+h1 { font-size: 22px; margin-bottom: 5px; color: #1a1a1a; }
+h2 { font-size: 16px; margin-top: 35px; margin-bottom: 12px; color: #1a1a1a; border-bottom: 2px solid #0066cc; padding-bottom: 5px; }
+h3 { font-size: 14px; margin-top: 20px; margin-bottom: 8px; }
+p { margin-bottom: 12px; }
+.header { border-bottom: 3px solid #0066cc; padding-bottom: 20px; margin-bottom: 30px; }
+.header .subtitle { color: #666; font-size: 13px; margin-top: 5px; }
+.meta { display: flex; justify-content: space-between; margin-bottom: 30px; }
+.meta-box { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 6px; padding: 15px; width: 48%; }
+.meta-box strong { display: block; margin-bottom: 5px; color: #0066cc; font-size: 12px; text-transform: uppercase; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+th { background: #f0f4f8; font-weight: bold; font-size: 12px; }
+td { font-size: 13px; }
+tr.total td { font-weight: bold; background: #f0f8ff; font-size: 14px; }
+ul { margin: 10px 0 15px 25px; }
+li { margin-bottom: 6px; }
+.highlight { background: #f0f8ff; border-left: 4px solid #0066cc; padding: 15px; margin: 20px 0; border-radius: 0 6px 6px 0; }
+.warning { background: #fff8f0; border-left: 4px solid #ff8c00; padding: 15px; margin: 20px 0; border-radius: 0 6px 6px 0; }
+.green { background: #f0fff4; border-left: 4px solid #28a745; padding: 15px; margin: 20px 0; border-radius: 0 6px 6px 0; }
+.red { background: #fff5f5; border-left: 4px solid #dc3545; padding: 15px; margin: 20px 0; border-radius: 0 6px 6px 0; }
+.footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e0e0e0; font-size: 12px; color: #888; }
+.pipeline { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin: 15px 0; font-family: monospace; font-size: 12px; text-align: center; line-height: 2; }
+.arrow { color: #0066cc; font-weight: bold; }
+.agent { background: #e8f0fe; border: 1px solid #0066cc; border-radius: 4px; padding: 3px 10px; display: inline-block; margin: 3px; }
+.approval { background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 3px 10px; display: inline-block; margin: 3px; }
+.section-nr { color: #0066cc; }
+.question { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 6px; padding: 12px 15px; margin: 8px 0; }
+.question strong { color: #0066cc; }
+.recommended { border: 2px solid #28a745; border-radius: 8px; padding: 20px; margin: 20px 0; position: relative; }
+.recommended::before { display: none; }
+.comparison { display: flex; gap: 20px; margin: 20px 0; }
+.comparison > div { flex: 1; padding: 15px; border-radius: 8px; }
+.comparison .before { background: #fff5f5; border: 1px solid #ffcdd2; }
+.comparison .after { background: #f0fff4; border: 1px solid #c8e6c9; }
+.comparison h4 { margin-bottom: 8px; font-size: 13px; }
+
+/* Partnership Benefits */
+.partner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+.partner-card { background: #f0fff4; border: 1px solid #c8e6c9; border-radius: 8px; padding: 15px; }
+.partner-card h4 { color: #28a745; font-size: 13px; margin-bottom: 6px; }
+.partner-card p { font-size: 12.5px; margin-bottom: 0; }
+
+/* Engpass */
+.engpass { background: linear-gradient(135deg, #f0fff4 0%, #f0f8ff 100%); border: 2px solid #28a745; border-radius: 12px; padding: 25px; margin: 25px 0; text-align: center; }
+.engpass .big { font-size: 20px; font-weight: bold; color: #1a1a1a; margin-bottom: 8px; }
+.engpass .sub { font-size: 14px; color: #28a745; font-weight: bold; }
+
+/* ROI Calculator */
+.calculator { background: #f8f9fa; border: 2px solid #0066cc; border-radius: 12px; padding: 25px; margin: 25px 0; }
+.calculator h3 { color: #0066cc; margin-bottom: 15px; font-size: 16px; }
+.slider-group { margin-bottom: 18px; }
+.slider-group label { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; }
+.slider-group label span { font-weight: bold; color: #0066cc; }
+.slider-hint { font-size: 11px; color: #888; margin-top: 2px; margin-bottom: 4px; }
+.slider-group input[type="range"] { width: 100%; height: 6px; -webkit-appearance: none; appearance: none; background: #ddd; border-radius: 3px; outline: none; }
+.slider-group input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #0066cc; cursor: pointer; }
+.slider-group input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #0066cc; cursor: pointer; border: none; }
+.calc-results { display: flex; gap: 15px; margin-top: 20px; }
+.calc-box { flex: 1; background: white; border-radius: 8px; padding: 15px; text-align: center; border: 1px solid #e0e0e0; }
+.calc-box .label { font-size: 11px; color: #666; text-transform: uppercase; margin-bottom: 5px; }
+.calc-box .value { font-size: 24px; font-weight: bold; color: #0066cc; }
+.calc-box.profit .value { color: #28a745; }
+.calc-divider { border-top: 2px solid #e0e0e0; margin-top: 20px; padding-top: 15px; }
+.calc-comparison { display: flex; gap: 15px; }
+.calc-variant { flex: 1; background: white; border-radius: 8px; padding: 15px; border: 1px solid #e0e0e0; }
+.calc-variant h4 { font-size: 12px; color: #666; margin-bottom: 8px; }
+.calc-variant .cost { font-size: 16px; font-weight: bold; color: #dc3545; }
+.calc-variant .profit { font-size: 20px; font-weight: bold; color: #28a745; margin-top: 5px; }
+.calc-variant .roi { font-size: 12px; color: #0066cc; font-weight: bold; }
+
+/* Milestones */
+.milestone { display: flex; gap: 15px; margin: 15px 0; }
+.milestone-nr { background: #0066cc; color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; flex-shrink: 0; }
+.milestone-content { flex: 1; }
+.milestone-content h4 { font-size: 14px; margin-bottom: 3px; }
+.milestone-content .when { font-size: 12px; color: #0066cc; font-weight: bold; margin-bottom: 5px; }
+.milestone-content p, .milestone-content ul { font-size: 13px; }
+.milestone-line { border-left: 2px solid #0066cc; margin-left: 17px; height: 15px; }
+
+/* Hormozi value equation */
+.value-eq { background: #f8f9fa; border: 2px solid #333; border-radius: 12px; padding: 20px; margin: 25px 0; text-align: center; }
+.value-eq .formula { font-size: 16px; font-weight: bold; color: #1a1a1a; margin-bottom: 15px; font-family: Georgia, serif; }
+.value-eq .fraction { display: inline-block; vertical-align: middle; text-align: center; }
+.value-eq .numerator { border-bottom: 2px solid #333; padding-bottom: 4px; margin-bottom: 4px; }
+.value-eq .denominator { padding-top: 4px; }
+.value-eq .factor { display: inline-flex; flex-direction: column; align-items: center; margin: 0 8px; }
+.value-eq .factor .val { font-size: 14px; font-weight: bold; }
+.value-eq .factor .desc { font-size: 10px; color: #666; }
+.value-eq .up { color: #28a745; }
+.value-eq .down { color: #dc3545; }
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>Jeden Insolvenzfall in Österreich. Innerhalb von Minuten.</h1>
+<div class="subtitle">Ein KI-System, das Masseverwalter für Dich findet und kontaktiert – bevor es Deine Konkurrenz tut.</div>
+</div>
+
+<div class="meta">
+<div class="meta-box">
+<strong>Für</strong>
+Software ReUse Tauchhammer GmbH<br>
+Mag. Stefan Tauchhammer, MBA<br>
+Laudongasse 54/2, 1080 Wien
+</div>
+<div class="meta-box">
+<strong>Von</strong>
+Dr. Georg Singer<br>
+Hofkirchnergasse 7/12<br>
+3400 Klosterneuburg
+</div>
+</div>
+
+<!-- ==================== DER ENGPASS ==================== -->
+
+<h2><span class="section-nr">1.</span> Geschwindigkeit gewinnt</h2>
+
+<p>15–20 Firmen gehen <strong>jeden Tag</strong> in Österreich in Insolvenz. Jede davon hat potenziell Softwarelizenzen. Und es gibt eine einfache Wahrheit in diesem Geschäft:</p>
+
+<div class="engpass">
+<div class="big">Wer den Masseverwalter als Erster professionell kontaktiert, bekommt den Zuschlag.</div>
+<div class="sub">Mit diesem System bist Du immer der Erste.</div>
+</div>
+
+<p>Das Problem: Heute ist der Prozess manuell. KSV-Website durchsuchen, Masseverwalter googeln, E-Mail schreiben. Das dauert <strong>Tage</strong>. In dieser Zeit hat sich längst jemand anderes gemeldet.</p>
+
+<p>Das System macht Dich <strong>schneller als alle anderen</strong> – ohne dass Du mehr arbeiten musst.</p>
+
+<div class="comparison">
+<div class="before">
+<h4>Heute (manuell)</h4>
+<ul style="margin-left: 15px;">
+<li>KSV-Website manuell durchsuchen</li>
+<li>Masseverwalter einzeln googeln</li>
+<li>E-Mails von Hand schreiben</li>
+<li><strong>Tage</strong> bis zur Kontaktaufnahme</li>
+<li>Fälle werden übersehen</li>
+</ul>
+</div>
+<div class="after">
+<h4>Mit dem System (automatisch)</h4>
+<ul style="margin-left: 15px;">
+<li>Alle Fälle automatisch erfasst</li>
+<li>MV-Kontakte sofort recherchiert</li>
+<li>Personalisierte E-Mails per KI</li>
+<li><strong>Minuten</strong> bis zur Kontaktaufnahme</li>
+<li><strong>Kein Fall geht verloren</strong></li>
+</ul>
+</div>
+</div>
+
+<p>Du bist gut im Verhandeln und im Bewerten von Lizenzen. Dieses System sorgt dafür, dass Du <strong>als Erster am Tisch sitzt</strong> – und Dein Können zum Einsatz kommt.</p>
+
+<!-- ==================== DIE LÖSUNG ==================== -->
+
+<h2><span class="section-nr">2.</span> Wie das System funktioniert</h2>
+
+<div class="pipeline">
+<span class="agent">Neue Insolvenzen erfassen</span>
+<span class="arrow"> &#8594; </span>
+<span class="agent">MV-Kontaktdaten finden</span>
+<span class="arrow"> &#8594; </span>
+<span class="agent">KI bewertet &amp; schreibt E-Mail</span>
+<span class="arrow"> &#8594; </span>
+<br><br>
+<span style="display: inline-flex; flex-direction: column; vertical-align: middle; gap: 4px; border: 1px solid #e0e0e0; border-radius: 6px; padding: 8px 14px; background: white;">
+<span class="approval" style="margin: 0;">Du prüfst &amp; gibst frei</span>
+<span style="font-size: 10px; color: #999; text-align: center;">– oder –</span>
+<span class="agent" style="background: #d4edda; border-color: #28a745; margin: 0;">Vollautomatisch</span>
+</span>
+<span class="arrow"> &#8594; </span>
+<span class="agent">Versand</span>
+<span class="arrow"> &#8594; </span>
+<span style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 6px; padding: 6px 16px; display: inline-block; font-weight: bold; font-size: 13px;">Leads landen in Deiner Inbox</span>
+</div>
+
+<p><strong>Stündlich</strong> prüft das System auf neue Fälle und liefert Dir:</p>
+
+<ul>
+<li><strong>Alle neuen Firmeninsolvenzen</strong> – kein Fall wird übersehen, Privatpersonen werden automatisch ausgefiltert.</li>
+<li><strong>Masseverwalter mit Kontaktdaten</strong> – Name, E-Mail, Telefon, Kanzlei. Automatisch recherchiert und <strong>dauerhaft gespeichert</strong>. Wenn ein bereits bekannter MV einen neuen Fall betreut, liegt die E-Mail innerhalb von Sekunden fertig vor – ohne erneute Recherche.</li>
+<li><strong>Intelligente Bewertung:</strong> Die KI schätzt ein, welche Insolvenz wahrscheinlich wertvolle Lizenzen hat. Eine IT-Firma mit 50 Mitarbeitern wird anders eingestuft als eine Ein-Mann-Gastro-GmbH.</li>
+<li><strong>Fertige E-Mail-Entwürfe:</strong> Individuell formulierte Anschreiben – abgestimmt auf Branche und Situation. Professionell, persönlich, kein erkennbares Massen-Mailing.</li>
+</ul>
+
+<p><strong>Was bei Dir bleibt:</strong> Keine E-Mail geht raus ohne Deine Freigabe. Wenn der Masseverwalter antwortet, übernimmst Du – Verhandlung, Bewertung, Kauf. Das ist Dein Kerngeschäft.</p>
+
+<div class="highlight">
+<strong>Ein funktionierender Prototyp existiert bereits.</strong> Im Test wurden 486 aktuelle Firmeninsolvenzen erfasst, Masseverwalter identifiziert und deren Kontaktdaten automatisch gefunden. Das System ist keine Theorie – es läuft.
+</div>
+
+<!-- ==================== WERTVERSPRECHEN ==================== -->
+
+<h2><span class="section-nr">3.</span> Was sich für Dich ändert</h2>
+
+<table>
+<tr><th>Was sich verbessert</th><th>Heute</th><th>Mit dem System</th></tr>
+<tr><td><strong>Geschwindigkeit</strong></td><td>Tage</td><td>Minuten</td></tr>
+<tr><td><strong>Abdeckung</strong> – kein Fall geht verloren</td><td>Stichproben</td><td>100 % aller Firmeninsolvenzen</td></tr>
+<tr><td><strong>Dein Zeitaufwand</strong> pro Fall</td><td>20–30 Min. Recherche</td><td>10 Sek. E-Mail freigeben</td></tr>
+<tr><td><strong>MV-Datenbank</strong> – wächst automatisch</td><td>Kontakte manuell pflegen</td><td>Jeder MV wird gespeichert, sofort wiederverwendbar</td></tr>
+</table>
+
+<div class="green">
+<strong>Der Compound-Effekt:</strong> Je länger das System läuft, desto wertvoller wird es. Die MV-Datenbank wächst. Bekannte Masseverwalter werden in Sekunden statt Minuten kontaktiert. Die KI lernt, welche Fälle sich lohnen. Nach 6 Monaten hast Du einen Wissensvorsprung, den kein Konkurrent manuell aufholen kann.
+</div>
+
+<!-- ==================== ROI CALCULATOR ==================== -->
+
+<h2><span class="section-nr">4.</span> Was es Dir bringt – rechne selbst</h2>
+
+<p>Stell die Regler auf Deine Werte ein:</p>
+
+<div class="calculator">
+<h3>Ertrags-Rechner</h3>
+
+<div class="slider-group">
+<label>Firmeninsolvenzen pro Jahr <span id="val-insolvenzen">4.500</span></label>
+<div class="slider-hint">Österreich: ~4.500 | Mit Deutschland: bis 40.000</div>
+<input type="range" id="slider-insolvenzen" min="1000" max="50000" step="500" value="4500">
+</div>
+
+<div class="slider-group">
+<label>Davon mit relevantem Softwarebestand <span id="val-relevant">20 %</span></label>
+<div class="slider-hint">Wie viele der insolventen Firmen haben überhaupt Lizenzen, die für Dich interessant sind?</div>
+<input type="range" id="slider-relevant" min="5" max="50" step="5" value="20">
+</div>
+
+<div class="slider-group">
+<label>Abschlussquote <span id="val-conversion">5,0 %</span></label>
+<div class="slider-hint">Von den relevanten Fällen: Bei wie vielen kommt es tatsächlich zum Lizenzkauf?</div>
+<input type="range" id="slider-conversion" min="1" max="20" step="1" value="9">
+</div>
+
+<div class="slider-group">
+<label>Deine durchschnittliche Marge pro Lizenzkauf <span id="val-marge">1.600 €</span></label>
+<div class="slider-hint">Was bleibt nach Einkauf und Verkauf pro Deal bei Dir hängen?</div>
+<input type="range" id="slider-marge" min="500" max="10000" step="100" value="1600">
+</div>
+
+<div class="calc-results">
+<div class="calc-box">
+<div class="label">Abschlüsse pro Jahr</div>
+<div class="value" id="calc-deals">45</div>
+</div>
+<div class="calc-box profit">
+<div class="label">Zusätzlicher Ertrag pro Jahr</div>
+<div class="value" id="calc-ertrag">72.000 €</div>
+</div>
+</div>
+
+<div class="calc-divider">
+<p style="font-size: 12px; color: #666; margin-bottom: 10px;"><strong>Abzüglich Systemkosten:</strong></p>
+<div class="calc-comparison">
+<div class="calc-variant" style="max-width: 50%;">
+<h4>Partnerschafts-Modell</h4>
+<div class="cost" id="calc-cost">–16.788 €/Jahr</div>
+<div class="profit" id="calc-profit">55.212 €</div>
+<div class="roi" id="calc-roi">Rechnet sich nach 3 Monaten</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const sliderInsol = document.getElementById('slider-insolvenzen');
+const sliderRelevant = document.getElementById('slider-relevant');
+const sliderConv = document.getElementById('slider-conversion');
+const sliderMarge = document.getElementById('slider-marge');
+
+function fmt(n) {
+  return n.toLocaleString('de-AT', { maximumFractionDigits: 0 }) + ' €';
+}
+
+function update() {
+  const insol = parseInt(sliderInsol.value);
+  const relevant = parseFloat(sliderRelevant.value) / 100;
+  const conv = parseFloat(sliderConv.value) / 100;
+  const marge = parseInt(sliderMarge.value);
+
+  document.getElementById('val-insolvenzen').textContent = insol.toLocaleString('de-AT');
+  document.getElementById('val-relevant').textContent = Math.round(relevant * 100) + ' %';
+  document.getElementById('val-conversion').textContent = (conv * 100).toLocaleString('de-AT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
+  document.getElementById('val-marge').textContent = fmt(marge);
+
+  const relevanteFaelle = insol * relevant;
+  const deals = Math.round(relevanteFaelle * conv);
+  const ertrag = deals * marge;
+
+  document.getElementById('calc-deals').textContent = deals;
+  document.getElementById('calc-ertrag').textContent = fmt(ertrag);
+
+  // Partnerschafts-Modell: 99 Basis + 5€/Mail + 150€/Lead
+  // E-Mails gehen nur an relevante Fälle
+  const mailsMonat = Math.round(relevanteFaelle / 12);
+  const leadsMonat = Math.round(mailsMonat * 0.15);
+  const costMonat = 99 + mailsMonat * 5 + leadsMonat * 150;
+  const cost = costMonat * 12;
+  const profit = ertrag - cost;
+  document.getElementById('calc-cost').textContent = '–' + fmt(cost) + '/Jahr';
+  document.getElementById('calc-profit').textContent = fmt(Math.max(0, profit));
+  if (profit > 0) {
+    const faktor = (ertrag / cost).toLocaleString('de-AT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    document.getElementById('calc-roi').textContent = 'Für jeden investierten Euro kommen ' + faktor + ' € zurück';
+  } else {
+    document.getElementById('calc-roi').textContent = 'Rechnet sich nicht bei diesen Werten';
+  }
+}
+
+sliderInsol.addEventListener('input', update);
+sliderRelevant.addEventListener('input', update);
+sliderConv.addEventListener('input', update);
+sliderMarge.addEventListener('input', update);
+update();
+</script>
+
+<!-- ==================== PARTNERSCHAFT ==================== -->
+
+<h2><span class="section-nr">5.</span> Warum ich Dir eine Partnerschaft anbiete – und kein Projekt</h2>
+
+<p>Ich könnte Dir dieses System für einen festen Preis verkaufen, übergeben und weiterziehen. Mache ich aber nicht. Denn ich glaube: <strong>Wenn zwei gute Leute zusammenarbeiten, kommen bessere Ergebnisse raus als bei einem klassischen Auftraggeber-Dienstleister-Verhältnis.</strong> Du kennst den Markt, ich kenne die Technologie. Statt Dir eine Rechnung zu schreiben und zu verschwinden, will ich Deine Abschlüsse maximieren – weil ich direkt daran beteiligt bin.</p>
+
+<div class="recommended">
+<h3>Konditionen</h3>
+
+<table>
+<tr><th>Position</th><th>Preis</th></tr>
+<tr><td>Setup und Entwicklung</td><td><strong>0 €</strong></td></tr>
+<tr><td>Monatliche Basis (Hosting, Wartung, Support)</td><td>99 €</td></tr>
+<tr><td>Pro verschickte E-Mail</td><td>5 €</td></tr>
+<tr><td>Pro Antwort eines Masseverwalters</td><td>150 €</td></tr>
+</table>
+
+<p><strong>Beispiel pro Monat:</strong> 99 € Basis + 50 E-Mails (250 €) + 7 Antworten (1.050 €) = <strong>~1.399 €</strong></p>
+
+<p style="font-size: 12px; color: #666;">Alle E-Mails und Antworten werden automatisch im Dashboard gezählt. Monatliche Abrechnung mit detaillierter Aufstellung.</p>
+</div>
+
+<h3>Was dieses Modell für Dich bedeutet</h3>
+
+<div class="partner-grid">
+<div class="partner-card">
+<h4>Null Risiko</h4>
+<p>Kein Setup-Honorar, keine Vorabkosten. Du zahlst nur, wenn das System tatsächlich für Dich arbeitet. Wenn es keine E-Mails verschickt, kostet es Dich 99 €/Monat – das war's.</p>
+</div>
+<div class="partner-card">
+<h4>Dein Erfolg ist mein Erfolg</h4>
+<p>Ich verdiene mehr, wenn Du mehr Deals abschließt. Deshalb ist mein Ziel nicht "System abliefern", sondern "Deine Abschlüsse maximieren". Jede Verbesserung, die ich einbaue, zahlt sich für uns beide aus.</p>
+</div>
+<div class="partner-card">
+<h4>Permanente Verbesserung</h4>
+<p>Das ist kein Projekt, das ich abliefere und vergesse. Ich optimiere das System laufend: bessere KI-Bewertung, bessere E-Mails, bessere Trefferquote. Jede Verbesserung bedeutet mehr Ertrag für uns beide.</p>
+</div>
+<div class="partner-card">
+<h4>Ein Partner, kein Dienstleister</h4>
+<p>Ich baue gerade eine KI-Plattform für automatisierte Geschäftsprozesse. Dein Anwendungsfall ist ein perfektes Beispiel. Ich bin 100 % motiviert, dieses System zum Vorzeigebeispiel zu machen.</p>
+</div>
+</div>
+
+<div class="green">
+<strong>Warum "permanent verbessern" keine leere Phrase ist:</strong> Dieses System ist mein Referenzprojekt. Es zeigt potenziellen Kunden, was mit meiner Plattform möglich ist. Wenn es bei Dir hervorragend funktioniert, gewinne ich darüber neue Kunden. Ich habe also nicht nur einen Grund, es am Laufen zu halten – ich habe einen Grund, es zum <strong>besten System seiner Art</strong> zu machen.
+</div>
+
+<h3>Was ich dafür brauche</h3>
+
+<p>Kein Geld – aber Deine Partnerschaft:</p>
+
+<ul>
+<li><strong>Referenz:</strong> Du erlaubst mir, Software ReUse als Referenzkunden zu nennen – auf meiner Website und in Gesprächen mit Interessenten.</li>
+<li><strong>Testimonial:</strong> Nach einer erfolgreichen Pilotphase (ca. 3 Monate) ein kurzes Statement von Dir – 2–3 Sätze, was das System für Dich verändert hat.</li>
+<li><strong>Case Study:</strong> Ich darf anonymisierte Ergebnisse veröffentlichen (z.B. "Kunde im Bereich Softwarehandel: X Fälle erfasst, Y Deals abgeschlossen"). Keine vertraulichen Zahlen ohne Deine Freigabe.</li>
+</ul>
+
+<!-- ==================== VORGEHEN ==================== -->
+
+<h2><span class="section-nr">6.</span> Vorgehen in 3 Schritten</h2>
+
+<p>Wir starten mit Österreich als Pilot. Jeder Meilenstein liefert konkrete Ergebnisse – Du siehst nach jedem Schritt, was funktioniert, bevor wir weitermachen.</p>
+
+<div class="warning">
+<strong>Wichtig:</strong> Bevor wir loslegen, klären wir gemeinsam die Anforderungen (siehe offene Fragen in Abschnitt 9). Erst wenn klar ist, wie das System genau arbeiten soll – welche Lizenzen, welche Branchen, welcher Absender, welches Anschreiben – starten wir mit der Umsetzung.
+</div>
+
+<div class="milestone">
+<div class="milestone-nr">1</div>
+<div class="milestone-content">
+<h4>Anforderungen &amp; Grundsystem</h4>
+<div class="when">Woche 1–2 nach Auftragserteilung</div>
+<ul>
+<li>Gemeinsames Abstimmungsgespräch: Anforderungen, Scoring-Kriterien, E-Mail-Vorlage</li>
+<li>System erfasst automatisch alle Firmeninsolvenzen von ksv.at</li>
+<li>Masseverwalter werden identifiziert und Kontaktdaten recherchiert</li>
+<li>Dashboard steht, Du kannst die Daten einsehen und filtern</li>
+</ul>
+<p><strong>Ergebnis:</strong> Du siehst erstmals alle aktuellen Fälle mit MV-Kontaktdaten auf einen Blick.</p>
+</div>
+</div>
+
+<div class="milestone-line"></div>
+
+<div class="milestone">
+<div class="milestone-nr">2</div>
+<div class="milestone-content">
+<h4>KI-Bewertung &amp; E-Mail-Versand</h4>
+<div class="when">Woche 3 nach Auftragserteilung</div>
+<ul>
+<li>KI bewertet jeden Fall: Wie wahrscheinlich sind wertvolle Lizenzen?</li>
+<li>Personalisierte E-Mail-Entwürfe werden automatisch erstellt</li>
+<li>Freigabe-Workflow: Du prüfst, passt an, gibst frei – oder überspringst</li>
+<li>E-Mail-Versand mit professionellem Absender (SPF/DKIM eingerichtet)</li>
+</ul>
+<p><strong>Ergebnis:</strong> Die ersten E-Mails gehen raus. Du kontaktierst Masseverwalter am selben Tag statt nach einer Woche.</p>
+</div>
+</div>
+
+<div class="milestone-line"></div>
+
+<div class="milestone">
+<div class="milestone-nr">3</div>
+<div class="milestone-content">
+<h4>Antwort-Tracking &amp; Feinschliff</h4>
+<div class="when">Woche 4–5 nach Auftragserteilung</div>
+<ul>
+<li>Antworten der Masseverwalter werden automatisch erfasst und im Dashboard angezeigt</li>
+<li>Weiterleitung an Deine Firmen-Inbox</li>
+<li>Feintuning der KI-Bewertung anhand erster Erfahrungswerte</li>
+<li>Einschulung für Dich und Dein Team (1 Stunde, remote)</li>
+</ul>
+<p><strong>Ergebnis:</strong> Das System läuft im Dauerbetrieb. Du siehst auf einen Blick: neue Fälle, verschickte E-Mails, eingegangene Antworten.</p>
+</div>
+</div>
+
+<!-- ==================== WEITERENTWICKLUNG ==================== -->
+
+<h2><span class="section-nr">7.</span> Weiterentwicklung – das System wird besser, nicht nur älter</h2>
+
+<p>Das System startet mit einem soliden Grundumfang. Aber es bleibt nicht stehen. Folgende Verbesserungen setze ich im laufenden Betrieb um:</p>
+
+<ul>
+<li><strong>Lernende Bewertung:</strong> Das System erkennt über die Zeit, welche Branchen, Firmengrößen und Regionen tatsächlich zu Abschlüssen führen. Mit jeder Woche wird es treffsicherer – und Du verschwendest weniger Zeit mit aussichtslosen Fällen.</li>
+<li><strong>Autopilot-Modus:</strong> Wenn Du Vertrauen in das System hast, kann es E-Mails vollautomatisch versenden. Du entscheidest, wann und für welche Fälle.</li>
+<li><strong>Deutschland:</strong> Erweiterung auf den deutschen Markt – 10× das Volumen (Details siehe unten).</li>
+</ul>
+
+<div class="highlight">
+<strong>Das ist der Kern der Partnerschaft:</strong> Weil ich am Erfolg des Systems beteiligt bin, habe ich ein direktes Interesse, es permanent zu verbessern. Bessere KI-Bewertung = mehr Antworten = mehr Deals = mehr Ertrag für uns beide. Keine Stundenabrechnung, keine Change Requests. Ich verbessere, weil es sich für uns beide lohnt.
+</div>
+
+<!-- ==================== DEUTSCHLAND ==================== -->
+
+<h2><span class="section-nr">8.</span> Ausblick: Deutschland</h2>
+
+<p>Österreich ist der Pilot. Sobald das System hier zuverlässig läuft, erweitern wir auf Deutschland:</p>
+
+<ul>
+<li><strong>Markt:</strong> 150–200 Firmeninsolvenzen pro Tag – gut 10× das Volumen von Österreich</li>
+<li><strong>Quelle:</strong> insolvenzbekanntmachungen.de (offizielles Justizportal)</li>
+<li><strong>Wiederverwendbar:</strong> Dashboard, E-Mail-System, KI-Bewertung, MV-Datenbank</li>
+<li><strong>Bepreisung:</strong> Klären wir gemeinsam anhand der Erfahrungswerte aus dem Österreich-Pilot</li>
+</ul>
+
+<div class="highlight">
+<strong>Potenzial:</strong> Stell den Insolvenzen-Regler oben auf 40.000 und sieh selbst, was Deutschland bedeuten kann.
+</div>
+
+<!-- ==================== OFFENE FRAGEN ==================== -->
+
+<h2><span class="section-nr">9.</span> Offene Fragen – klären wir gemeinsam</h2>
+
+<p>Vor Projektstart stimmen wir folgende Punkte ab:</p>
+
+<div class="question">
+<strong>E-Mail-Absender:</strong> Von welcher Domain sollen die E-Mails versendet werden? Wir richten alles ein, damit die Mails sicher ankommen und nicht im Spam landen.
+</div>
+
+<div class="question">
+<strong>Anschreiben:</strong> Hast Du einen bestehenden Text, den Masseverwalter gewohnt sind? Die KI passt das Anschreiben pro Fall an, aber der Grundton sollte von Dir kommen.
+</div>
+
+<div class="question">
+<strong>Welche Lizenzen sind am wertvollsten?</strong> Microsoft, SAP, Oracle, Adobe – oder gibt es Nischen, die besonders lukrativ sind? Die Bewertung wird darauf abgestimmt.
+</div>
+
+<div class="question">
+<strong>Gibt es Branchen oder Firmengrößen, die Du bevorzugst?</strong> Die Bewertung kann z.B. IT-Firmen und produzierende Betriebe ab einer bestimmten Größe bevorzugen.
+</div>
+
+<div class="question">
+<strong>Wie viele Personen brauchen Zugang zum Dashboard?</strong>
+</div>
+
+<div class="question">
+<strong>Arbeitet Ihr mit einem CRM?</strong> Falls ja, kann eine Anbindung eingeplant werden.
+</div>
+
+<!-- ==================== BEDINGUNGEN ==================== -->
+
+<h2><span class="section-nr">10.</span> Vertragsbedingungen</h2>
+<ul>
+<li>Mindestlaufzeit: 12 Monate nach Go-Live, danach monatlich kündbar (30 Tage Frist).</li>
+<li>Referenz-Nutzung (Website, Gespräche) ab Vertragsunterzeichnung. Testimonial und Case Study nach gemeinsamer Freigabe.</li>
+<li>Alle Preise sind Endpreise. Umsatzsteuerbefreit gem. § 6 Abs. 1 Z 27 UStG (Kleinunternehmerregelung).</li>
+</ul>
+
+<div class="footer">
+<p>Angebot gültig: 30 Tage ab Ausstellungsdatum</p>
+<p style="margin-top: 10px;">
+<strong>Dr. Georg Singer</strong><br>
+Hofkirchnergasse 7/12, 3400 Klosterneuburg<br>
+IBAN: DE62 1001 1001 2627 8029 03 | BIC: NTSBDEB1XXX<br>
+Umsatzsteuerbefreit gem. § 6 Abs. 1 Z 27 UStG<br>
+Zahlbar innerhalb von 14 Tagen nach Rechnungslegung.
+</p>
+</div>
+
+</body>
+</html>
